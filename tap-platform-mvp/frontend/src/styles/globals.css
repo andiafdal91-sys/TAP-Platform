@@ -1,0 +1,59 @@
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark mode (default) — productivity-tool near-black with an
+     indigo-violet action accent and a teal "progress" accent, distinct
+     from the generic warm-cream / acid-green defaults. */
+  --bg: 11 13 16;
+  --surface: 20 22 27;
+  --surface-raised: 25 28 34;
+  --border: 35 38 45;
+  --ink: 236 236 233;
+  --muted: 139 143 152;
+  --accent: 109 94 242;
+  --teal: 0 184 169;
+  --danger: 229 72 77;
+  --warning: 245 166 35;
+  --success: 47 190 113;
+}
+
+.light {
+  --bg: 247 247 245;
+  --surface: 255 255 255;
+  --surface-raised: 251 251 250;
+  --border: 231 229 225;
+  --ink: 20 21 26;
+  --muted: 107 111 118;
+  --accent: 93 78 227;
+  --teal: 0 150 138;
+  --danger: 205 47 52;
+  --warning: 181 111 8;
+  --success: 22 140 84;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.35);
+}
+
+/* Signature element: the "pipeline flow" gradient used across the funnel
+   bar and mini progress indicators — the one recurring visual motif. */
+.flow-gradient {
+  background-image: linear-gradient(90deg, rgb(var(--teal)) 0%, rgb(var(--accent)) 100%);
+}
